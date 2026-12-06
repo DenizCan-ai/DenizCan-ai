@@ -1,10 +1,10 @@
 # Deniz Can Cabbar
 
-I build and run software for live events: AI photo, video and drawing booths, kiosk games, a shared print pipeline, and an event assistant on WhatsApp and Telegram.
+I design, build and run interactive experiences, games and online stores. Most of them run at live events: AI photo, video and drawing experiences, games for stands, a shared print pipeline, and an event assistant on WhatsApp and Telegram.
 
 Three failure rules shape the design. A request retried after a dropped connection returns the same job instead of paying for a second one. A print job with an unknown outcome is never re-sent on its own. A recorded video waits in a local queue until the network is back.
 
-I am the lead developer and technical operations lead at an event experience agency. I design and build all of its software, set it up at the venue, run it during the event and lead the on-site crew.
+I am the lead developer and event manager at an event experience agency, where I have worked in live events for eight years. I design and build all of its software, and on site I manage the event itself: the setup, the crew and the day.
 
 Antalya, Türkiye · [LinkedIn](https://www.linkedin.com/in/deniz-can-cabbar-748957375) · [Upwork](https://www.upwork.com/freelancers/~014458f23939f4a529)
 
