@@ -56,6 +56,7 @@ AI image generation runs through fal.ai. Text and vision go to Anthropic, OpenAI
 Seven products implement the same HTTP contract. The print station pulls work from them over HTTPS. An older hot-folder path remains as a fallback.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 460}}}%%
 flowchart LR
     P["Seven products, each with its own server<br/>photo kiosk · caricature head kiosk<br/>sticker and portrait kiosk · zodiac card booth<br/>storybook kiosk · drawing-to-stage kiosk<br/>caricature kiosk system"]
     S[Print station<br/>Windows PC] -->|pulls jobs over HTTPS<br/>contract v1| P
