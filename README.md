@@ -20,6 +20,8 @@ The usual path of a change: written acceptance criteria, a failing test first, t
 
 Gates run on the agents' actions before they take effect; which ones apply depends on the repository and the kind of change.
 
+<sub>Diagrams on this page are drawn by GitHub in a web browser. The GitHub mobile app shows them as code.</sub>
+
 <details>
 <summary><b>The gates in detail</b></summary>
 
