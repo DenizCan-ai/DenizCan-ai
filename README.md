@@ -73,7 +73,7 @@ flowchart LR
     I --> W[Worker]
     W --> K[Answer step:<br/>published content only]
     K --> V[(PostgreSQL + pgvector<br/>hybrid search)]
-    K --> L[LLM chain:<br/>three providers, timeouts]
+    K --> L[LLM chain:<br/>three models, two providers, timeouts]
     K --> G{Numeric claims<br/>match the sources?}
     G -- no --> X[Answer rejected,<br/>fallback reply]
     G -- yes --> O[(Outbound queue)]
