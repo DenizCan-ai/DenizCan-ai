@@ -2,7 +2,7 @@
 
 I am a software engineer. I design, build and run production systems with AI coding agents, and I build the guardrails around those agents.
 
-I work from principles rather than from a particular stack: data modelling, state and concurrency, failure handling, boundaries between modules, and how a system is deployed and observed. The languages and tools on this page are what I have shipped with, not the limit of what I take on. A new language, framework or cloud is a new interface over the same ideas.
+I work from principles rather than from a particular stack: data modelling, state and concurrency, failure handling, boundaries between modules, and how a system is deployed and observed. The languages and tools on this page are what I have worked with, not the limit of what I take on. A new language, framework or cloud is a new interface over the same ideas.
 
 I have been writing software and designing games professionally since 2020. I am the lead developer and event manager at an event experience agency, where I have worked since 2018, so most of what I build is used live, in front of people, with no second take.
 
@@ -10,11 +10,11 @@ Antalya, Türkiye · [Upwork](https://www.upwork.com/freelancers/~014458f23939f4
 
 Almost all of this work is commercial, so the repositories are private and product and client names are left out. This page describes how the systems are built. On a call I can show enough of the code and the running systems for you to judge how I work.
 
-**15 repositories · 4,900+ commits since February 2026 · used live by clients 27 times since September 2026, none stopped**
+**17 repositories · 5,200+ commits since February 2026 · used live by clients 30+ times since September 2026, none stopped**
 
 ## How I work with AI coding agents
 
-The code is written by AI coding agents, Claude Code and Codex. The architecture, the main decisions and the final review are mine: nothing goes live until I have reviewed it and signed off.
+The code is written by AI coding agents: Claude Code, Codex and Gemini. The architecture, the main decisions and the final review are mine: nothing goes live until I have reviewed it and signed off.
 
 The usual path of a change: written acceptance criteria, a failing test first, the implementation, for changes that affect behaviour an independent review by a different model than the one that wrote it, my own review, then merge and proof that the deployed version is the merged commit.
 
@@ -39,10 +39,10 @@ flowchart LR
 | Gate | Runs in | What it does |
 |---|---|---|
 | Review gate | Claude Code, Codex | Blocks a merge unless the PR's latest commit is named in a review line. Approval is tied to a commit; anything pushed afterwards is not approved. |
-| PR body gate | Claude Code | Runs each repository's own PR check before the PR is created, instead of failing in CI afterwards. |
-| Closing-keyword check | Claude Code, Codex | Stops "Closes #N" from slipping into a sentence and closing the wrong issue. Built after finding the mistake at least seven times in 1,362 merged PRs. |
-| Memory gate | Claude Code, Codex | Validates what agents write to shared memory against a schema. Secrets are rejected, not redacted. |
-| Issue history | Claude Code, Codex | When a task mentions an issue, the agent first gets its state and the PRs that already reference it. |
+| PR body gate | Claude Code, Gemini | Runs each repository's own PR check before the PR is created, instead of failing in CI afterwards. |
+| Closing-keyword check | Claude Code, Codex, Gemini | Stops "Closes #N" from slipping into a sentence and closing the wrong issue. Built after finding the mistake at least seven times in 1,362 merged PRs. |
+| Memory gate | Claude Code, Codex, Gemini | Validates what agents write to shared memory against a schema. Secrets are rejected, not redacted. |
+| Issue history | Claude Code, Codex, Gemini | When a task mentions an issue, the agent first gets its state and the PRs that already reference it. |
 | Doc lint | Command line | Measures drift between documentation and the actual state of the repositories. Read-only. |
 | Scorecard | Command line | Periodic measurement of how often each gate fired and how work was routed between models. Read-only. |
 
@@ -161,19 +161,19 @@ flowchart LR
 
 ## Stack so far
 
-What I have shipped with, not the limit of what I take on.
+What I have worked with, not the limit of what I take on.
 
-Languages: <img src="https://img.shields.io/badge/TypeScript-24292f?style=flat-square&logo=typescript&logoColor=79A7DA" alt="TypeScript" height="20"> <img src="https://img.shields.io/badge/Python-24292f?style=flat-square&logo=python&logoColor=7DA6C8" alt="Python" height="20"> <img src="https://img.shields.io/badge/C%23-24292f?style=flat-square" alt="C#" height="20"> <img src="https://img.shields.io/badge/PowerShell-24292f?style=flat-square" alt="PowerShell" height="20"><br>
+Languages: <img src="https://img.shields.io/badge/TypeScript-24292f?style=flat-square&logo=typescript&logoColor=79A7DA" alt="TypeScript" height="20"> <img src="https://img.shields.io/badge/Python-24292f?style=flat-square&logo=python&logoColor=7DA6C8" alt="Python" height="20"> <img src="https://img.shields.io/badge/C%23-24292f?style=flat-square" alt="C#" height="20"> <img src="https://img.shields.io/badge/PowerShell-24292f?style=flat-square" alt="PowerShell" height="20"> <img src="https://img.shields.io/badge/Rust-24292f?style=flat-square&logo=rust&logoColor=E0A080" alt="Rust" height="20"><br>
 Runtimes and backend: <img src="https://img.shields.io/badge/Node.js-24292f?style=flat-square&logo=nodedotjs&logoColor=77AE69" alt="Node.js" height="20"> <img src="https://img.shields.io/badge/Bun-24292f?style=flat-square&logo=bun&logoColor=white" alt="Bun" height="20"> <img src="https://img.shields.io/badge/.NET-24292f?style=flat-square&logo=dotnet&logoColor=A895EA" alt=".NET" height="20"> <img src="https://img.shields.io/badge/NestJS-24292f?style=flat-square&logo=nestjs&logoColor=EE869E" alt="NestJS" height="20"> <img src="https://img.shields.io/badge/Hono-24292f?style=flat-square&logo=hono&logoColor=EA8841" alt="Hono" height="20"> <img src="https://img.shields.io/badge/FastAPI-24292f?style=flat-square&logo=fastapi&logoColor=40B0A6" alt="FastAPI" height="20"><br>
 Data and queues: <img src="https://img.shields.io/badge/PostgreSQL-24292f?style=flat-square&logo=postgresql&logoColor=849EEC" alt="PostgreSQL" height="20"> <img src="https://img.shields.io/badge/pgvector-24292f?style=flat-square" alt="pgvector" height="20"> <img src="https://img.shields.io/badge/SQLite-24292f?style=flat-square&logo=sqlite&logoColor=8CA7B3" alt="SQLite" height="20"> <img src="https://img.shields.io/badge/Redis-24292f?style=flat-square&logo=redis&logoColor=FF736A" alt="Redis" height="20"> <img src="https://img.shields.io/badge/BullMQ-24292f?style=flat-square" alt="BullMQ" height="20"> <img src="https://img.shields.io/badge/pg--boss-24292f?style=flat-square" alt="pg-boss" height="20"> <img src="https://img.shields.io/badge/MinIO-24292f?style=flat-square&logo=minio&logoColor=E08C9B" alt="MinIO" height="20"> <img src="https://img.shields.io/badge/S3--compatible%20storage-24292f?style=flat-square" alt="S3-compatible storage" height="20"><br>
 AI: <img src="https://img.shields.io/badge/Anthropic-24292f?style=flat-square&logo=anthropic&logoColor=white" alt="Anthropic" height="20"> <img src="https://img.shields.io/badge/OpenAI-24292f?style=flat-square" alt="OpenAI" height="20"> <img src="https://img.shields.io/badge/Gemini-24292f?style=flat-square&logo=googlegemini&logoColor=AA98C5" alt="Gemini" height="20"> <img src="https://img.shields.io/badge/fal.ai-24292f?style=flat-square" alt="fal.ai" height="20"><br>
 Frontend: <img src="https://img.shields.io/badge/React-24292f?style=flat-square&logo=react&logoColor=61DAFB" alt="React" height="20"> <img src="https://img.shields.io/badge/Next.js-24292f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" height="20"> <img src="https://img.shields.io/badge/Vite-24292f?style=flat-square&logo=vite&logoColor=BD86FF" alt="Vite" height="20"> <img src="https://img.shields.io/badge/XState-24292f?style=flat-square&logo=xstate&logoColor=white" alt="XState" height="20"><br>
 Delivery: <img src="https://img.shields.io/badge/Docker-24292f?style=flat-square&logo=docker&logoColor=909CFF" alt="Docker" height="20"> <img src="https://img.shields.io/badge/GitHub%20Actions-24292f?style=flat-square&logo=githubactions&logoColor=58A6FF" alt="GitHub Actions" height="20"> <img src="https://img.shields.io/badge/Coolify-24292f?style=flat-square&logo=coolify&logoColor=B58AF6" alt="Coolify" height="20"><br>
-Games: <img src="https://img.shields.io/badge/Unity-24292f?style=flat-square&logo=unity&logoColor=FFFFFF" alt="Unity" height="20"> <img src="https://img.shields.io/badge/Unreal%20Engine%205-24292f?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine 5" height="20">
+Games: <img src="https://img.shields.io/badge/Unity-24292f?style=flat-square&logo=unity&logoColor=FFFFFF" alt="Unity" height="20"> <img src="https://img.shields.io/badge/Unreal%20Engine%205-24292f?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine 5" height="20"> <img src="https://img.shields.io/badge/Godot-24292f?style=flat-square&logo=godotengine&logoColor=7FB2DD" alt="Godot" height="20">
 
 ## Games
 
-Game design has been half of my work since 2020. I built a framework in which seven games share one manifest contract, with scoring and prize logic decided on the server. I am also building a solo incremental game in Unreal Engine 5; it has just started: the project and a first test map exist, and the simulation core is planned in Rust and has no code yet.
+Game design has been half of my work since 2020. I built a framework in which seven games share one manifest contract, with scoring and prize logic decided on the server. I am also building my own game in Godot, with the game logic written in Rust. It is still a prototype.
 
 ## Field record
 
@@ -182,7 +182,7 @@ Game design has been half of my work since 2020. I built a framework in which se
 
 ### Where it has run
 
-After seven pilot runs in early September 2026, these systems have been live at 27 client events. None of them was stopped or cancelled, and what clients asked for mid-event was built and shipped while the event ran. Some of them:
+After seven pilot runs in early September 2026, these systems have been live at 30+ client events. None of them was stopped or cancelled, and what clients asked for mid-event was built and shipped while the event ran. Some of them:
 
 | When | Setting | What ran |
 |---|---|---|
